@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { isRealVideoUrl } from '@/components/VideosSection';
+import { isRealVideoUrl } from '@/lib/videoUrl';
 import {
   createVideoAction,
   updateVideoAction,

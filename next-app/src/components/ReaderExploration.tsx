@@ -307,10 +307,10 @@ export const ReaderExploration: React.FC = () => {
                   aria-label="Yaş Grubu Filtresi"
                 >
                   <option value="all">Tüm Yaş Grupları (18-41 Yaş Geneli)</option>
-                  <option value="18-25">18-25 Yaş (Genç Kitle: %61,94 Churn)</option>
-                  <option value="26-29">26-29 Yaş (Genç Profesyonel: %33,08 Churn)</option>
-                  <option value="30-33">30-33 Yaş (Kariyer Dönemi: %12,60 Churn)</option>
-                  <option value="34+">34+ Yaş (En Sadık Grup: %3,31 Churn)</option>
+                  <option value="18-25">18-25 Yaş (Genç Kitle: %61,9 Churn)</option>
+                  <option value="26-29">26-29 Yaş (Genç Profesyonel: %33,1 Churn)</option>
+                  <option value="30-33">30-33 Yaş (Kariyer Dönemi: %12,6 Churn)</option>
+                  <option value="34+">34+ Yaş (En Sadık Grup: %3,3 Churn)</option>
                 </select>
                 <i className="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#b829ea] pointer-events-none" />
               </div>
@@ -333,9 +333,9 @@ export const ReaderExploration: React.FC = () => {
                   aria-label="Sözleşme Süresi Filtresi"
                 >
                   <option value="all">Tüm Sözleşme Süreleri</option>
-                  <option value="1">1 Ay (Aylık Taahhütsüz: %42,32 Churn)</option>
-                  <option value="6">6 Ay (Yarım Yıllık Paket: %12,48 Churn)</option>
-                  <option value="12">12 Ay (Yıllık Taahhüt: %2,40 Churn)</option>
+                  <option value="1">1 Ay (Aylık Taahhütsüz: %42,3 Churn)</option>
+                  <option value="6">6 Ay (Yarım Yıllık Paket: %12,5 Churn)</option>
+                  <option value="12">12 Ay (Yıllık Taahhüt: %2,4 Churn)</option>
                 </select>
                 <i className="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#b829ea] pointer-events-none" />
               </div>
@@ -365,7 +365,7 @@ export const ReaderExploration: React.FC = () => {
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
-              Zirve Risk (18-25 & 1 Ay: %78,20)
+              Zirve Risk (18-25 & 1 Ay: %78,2)
             </button>
             <button
               type="button"
@@ -376,7 +376,7 @@ export const ReaderExploration: React.FC = () => {
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
-              Kusursuz Sadakat (34+ & 12 Ay: %0,00)
+              Kusursuz Sadakat (34+ & 12 Ay: %0,0)
             </button>
             <button
               type="button"
@@ -387,7 +387,7 @@ export const ReaderExploration: React.FC = () => {
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
-              Genç Taahhüt (18-25 & 12 Ay: %6,10)
+              Genç Taahhüt (18-25 & 12 Ay: %6,1)
             </button>
           </div>
 

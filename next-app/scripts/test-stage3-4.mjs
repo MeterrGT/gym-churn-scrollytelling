@@ -29,8 +29,7 @@ async function runStage3And4Tests() {
     { name: 'Portfolyo İsim', needle: 'Metehan' },
     { name: 'Üniversite', needle: 'Manisa Celal Bayar' },
     { name: 'Bölüm', needle: 'Büyük Veri Analistliği' },
-    { name: 'Videolarım Bölümü', needle: 'Videolarım' },
-    { name: 'Öne Çıkanlar (Görev 3.2)', needle: 'Öne Çıkanlar' },
+    { name: 'Projelerim Bölümü', needle: 'Projelerim' },
   ];
 
   for (const c of checks) {

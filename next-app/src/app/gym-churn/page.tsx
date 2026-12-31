@@ -43,11 +43,11 @@ export default function GymChurnPage() {
               D3.js v7 + Scrollama v3
             </span>
             <a
-              href="https://github.com/MeterrGT"
+              href="https://github.com/MeterrGT/gym-churn-scrollytelling"
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full flex items-center justify-center bg-white/[0.06] hover:bg-[#b829ea]/20 text-slate-300 hover:text-[#b829ea] border border-white/10 transition-colors"
-              title="GitHub Profilim"
+              title="Proje GitHub Deposu"
             >
               <i className="fa-brands fa-github text-sm" />
             </a>
@@ -93,7 +93,7 @@ export default function GymChurnPage() {
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
               <i className="fa-regular fa-calendar text-[#b829ea]" />
-              <span>Tarih: <strong className="text-white">16 Ekim 2026</strong></span>
+              <span>Dönem: <strong className="text-white">Ekim 2026 · Güz</strong></span>
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
               <i className="fa-solid fa-graduation-cap text-[#b829ea]" />
@@ -353,7 +353,7 @@ export default function GymChurnPage() {
                   <span>
                     <strong className="text-white">Araçlar & Teknolojiler:</strong> Python, Pandas,
                     Jupyter Notebook (<code className="text-[#c77dff] font-mono text-xs">notebooks/analiz.ipynb</code>),
-                    D3.js (v7), React (v18), TypeScript, Tailwind CSS, Vite.
+                    D3.js (v7), Next.js 16, React 19, TypeScript, Tailwind CSS.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -362,7 +362,7 @@ export default function GymChurnPage() {
                     <strong className="text-white">Yapay Zeka ve Akademik Dürüstlük Beyanı:</strong> Bu projede; Python veri işleme betikleri,
                     D3.js SVG yaşam döngüsü mimarisi, responsive düzenlemeler ve ilk taslak anlatı metinlerinin yapılandırılmasında yapay zeka (LLM / Antigravity Agent)
                     desteği alınmıştır. Kodlama ve teknik hata ayıklama desteği ile analitik yazım katkısı birbirinden ayrılmıştır.
-                    Ders gereklilikleri ve akademik dürüstlük standartları gereğince, öğrencinin (Metehan Gezer) tüm analitik yorumları ve anlatıyı kendi özgün ifadeleriyle gözden geçirip nihai hale getirmesi gerekmektedir.
+                    Ders gereklilikleri ve akademik dürüstlük standartları gereğince, tüm analitik yorumlar ve anlatı Metehan Gezer tarafından kendi özgün ifadeleriyle gözden geçirilip nihai hale getirilmiştir.
                   </span>
                 </li>
               </ul>
@@ -382,14 +382,14 @@ export default function GymChurnPage() {
               {/* Action Buttons: Verified GitHub & LinkedIn & Notebook Links */}
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
-                  href="https://github.com/MeterrGT"
+                  href="https://github.com/MeterrGT/gym-churn-scrollytelling"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold text-white bg-[#b829ea]/20 hover:bg-[#b829ea]/35 border border-[#b829ea]/50 transition-all shadow-[0_0_12px_rgba(184,41,234,0.2)]"
-                  title="Metehan Gezer GitHub Profilini Görüntüle"
+                  title="Gym Churn Scrollytelling GitHub Deposu"
                 >
                   <i className="fa-brands fa-github text-sm text-[#e0aaff]" />
-                  <span>GitHub (@MeterrGT)</span>
+                  <span>GitHub Deposu</span>
                 </a>
 
                 <a

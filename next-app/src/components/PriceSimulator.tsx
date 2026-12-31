@@ -127,13 +127,13 @@ export const PriceSimulator: React.FC = () => {
               <span className="sim-result-label">
                 <i className="fa-solid fa-calculator" /> Tahmini Piyasa Değeri
               </span>
-              <span className="sim-formula-hint">Fiyat = β₀ + β₁(RAM) + β₂(CPU) + β₃(GPU)</span>
+              <span className="sim-formula-hint">Fiyat = 280 + 16×(RAM − 4) + 85×(CPU − 1) + 155×(GPU − 1)</span>
             </div>
             <div className="sim-price-display my-2" id="sim-price-display">
               {formattedPrice}
             </div>
             <span className="text-[11px] font-mono text-slate-400 mt-2 block">
-              Doğrusal En Küçük Kareler (OLS) Regresyonu • R² = 0.88
+              Eğitsel OLS Regresyonu (n = 10 sentetik veri) • R² = 0,927
             </span>
           </div>
         </div>

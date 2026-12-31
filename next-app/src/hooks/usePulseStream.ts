@@ -25,6 +25,7 @@ export function usePulseStream() {
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const saveSnapshotIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const retryCountRef = useRef<number>(0);
+  const connectWebSocketRef = useRef<(() => void) | null>(null);
 
   // Yaşam döngüsü yetkili referansları (Autoritative Lifecycle Refs)
   const isManuallyClosedRef = useRef<boolean>(false);
@@ -91,12 +92,15 @@ export function usePulseStream() {
       const formattedDate = new Date(cached.timestamp).toLocaleString('tr-TR');
       const initialSnap: PulseAggregateSnapshot = {
         ...cached,
-        isStale: false,
+        isStale: true,
         staleSince: formattedDate,
       };
-      setSnapshot(initialSnap);
       latestSnapshotRef.current = initialSnap;
-      setStaleSince(formattedDate);
+      queueMicrotask(() => {
+        setSnapshot(initialSnap);
+        setStaleSince(formattedDate);
+        updateIsStale(true);
+      });
     }
 
     try {
@@ -264,7 +268,7 @@ export function usePulseStream() {
         }
 
         reconnectTimeoutRef.current = setTimeout(() => {
-          connectWebSocket();
+          connectWebSocketRef.current?.();
         }, nextRetry);
       };
 
@@ -279,8 +283,11 @@ export function usePulseStream() {
 
   // Sayfa yüklendiğinde bağlantıyı bir kez başlat (Mount effect)
   useEffect(() => {
+    connectWebSocketRef.current = connectWebSocket;
     isManuallyClosedRef.current = false;
-    connectWebSocket();
+    queueMicrotask(() => {
+      connectWebSocket();
+    });
 
     return () => {
       isManuallyClosedRef.current = true;

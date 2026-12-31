@@ -134,7 +134,6 @@ export const PORTFOLIO_DATA = {
     { label: "Hakkımda", href: "/#about" },
     { label: "Araçlar & Beceriler", href: "/#skills" },
     { label: "Projelerim", href: "/#projects" },
-    { label: "Videolarım", href: "/#videos" },
     { label: "İletişim", href: "/iletisim" },
   ] as NavLink[],
 
@@ -187,10 +186,10 @@ export const PORTFOLIO_DATA = {
       isPurple: true,
     },
     {
-      id: "react-vite",
+      id: "nextjs-react",
       icon: "fa-brands fa-react",
-      title: "React & Vite",
-      description: "Modern bileşen mimarisi, hooks tabanlı reaktif durum yönetimi ve hızlı derleme.",
+      title: "Next.js & React",
+      description: "Modern App Router mimarisi, hooks tabanlı reaktif durum yönetimi ve hızlı derleme.",
       level: "Kullanılıyor",
     },
     {
@@ -220,11 +219,11 @@ export const PORTFOLIO_DATA = {
   previousProjects: [
     {
       id: "predictive-maintenance",
-      badge: "Kestirimci Bakım & IoT Anomali Analizi",
-      title: "Kestirimci Bakım Sistemleri ile Endüstride Arıza Önleme",
-      subtitle: "(Motor Sıcaklığı & Arıza Riski Erken Uyarı Modeli)",
+      badge: "Kestirimci Bakım • NASA C-MAPSS",
+      title: "Sensör Verileriyle Kalan Faydalı Ömür (RUL) Tahmini",
+      subtitle: "(NASA C-MAPSS FD001 • Otomatik Arıza Alarm Sistemi)",
       description:
-        "Endüstriyel motor sensör verileri üzerinde termal aşınma ve anomali tespiti. Kritik sıcaklık eşiklerini izleyerek arızaları önleyen makine öğrenmesi erken müdahale modeli.",
+        "NASA C-MAPSS FD001 jet motoru sensör verileri üzerinde RUL < 30 döngü olduğunda bakım alarmı üreten Random Forest kestirimci bakım modeli.",
       tools: [
         { name: "Python", icon: "fa-brands fa-python" },
         { name: "Pandas", icon: "fa-solid fa-table" },
@@ -239,12 +238,12 @@ export const PORTFOLIO_DATA = {
       title: "Laptop Fiyat Tahmini ve Ekonometrik Regresyon Analizi",
       subtitle: "(OLS En Küçük Kareler Regresyon Modeli • Sentetik Örneklem Veri Seti)",
       description:
-        "Sentetik örneklem donanım veri seti (n = 10) üzerinde bileşenlerin (RAM, CPU Tier, GPU Tier) piyasa fiyatı üzerindeki marjinal etkilerini tahmin eden çok değişkenli OLS regresyon modeli.",
+        "n = 10 sentetik örneklem üzerinde RAM, CPU ve GPU katmanlarıyla çoklu doğrusal regresyon mantığını gösteren eğitsel modelleme çalışması.",
       tools: [
         { name: "Python", icon: "fa-brands fa-python" },
         { name: "Statsmodels", icon: "fa-solid fa-chart-line" },
         { name: "Pandas", icon: "fa-solid fa-table" },
-        { name: "React + Vite", icon: "fa-brands fa-react" },
+        { name: "Next.js + TypeScript", icon: "fa-brands fa-react" },
       ],
       datasetUrl: null as string | null,
     },
@@ -293,7 +292,7 @@ export const PORTFOLIO_DATA = {
       { name: "Python", icon: "fa-brands fa-python" },
       { name: "NetworkX", icon: "fa-solid fa-diagram-project" },
       { name: "Louvain Modularity", icon: "fa-solid fa-circle-nodes" },
-      { name: "Gephi & D3.js", icon: "fa-solid fa-share-nodes" },
+      { name: "Gephi & HTML5 Canvas", icon: "fa-solid fa-share-nodes" },
     ],
     deliverables: {
       interactive: "/embeds/bluesky-hashtag-network/interactive.html",
