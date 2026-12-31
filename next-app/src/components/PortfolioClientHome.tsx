@@ -7,24 +7,15 @@ import { Hero } from '@/components/Hero';
 import { About } from '@/components/About';
 import { Skills } from '@/components/Skills';
 import { Projects } from '@/components/Projects';
-import { VideosSection, PublicVideo } from '@/components/VideosSection';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { GlitchOverlay } from '@/components/GlitchOverlay';
 import { useScrollspy } from '@/hooks/useScrollspy';
 import { useHackerGlitch } from '@/hooks/useHackerGlitch';
 
-interface PortfolioClientHomeProps {
-  allVideos: PublicVideo[];
-  topVideos: PublicVideo[];
-}
-
-export const PortfolioClientHome: React.FC<PortfolioClientHomeProps> = ({
-  allVideos,
-  topVideos,
-}) => {
+export const PortfolioClientHome: React.FC = () => {
   const activeSection = useScrollspy(
-    ['hero', 'about', 'skills', 'projects', 'videos', 'contact'],
+    ['hero', 'about', 'skills', 'projects', 'contact'],
     200
   );
 
@@ -57,16 +48,13 @@ export const PortfolioClientHome: React.FC<PortfolioClientHomeProps> = ({
       {/* 4. Skills Component ('Beceriler') */}
       <Skills />
 
-      {/* 5. Combined Uniform 3 Projects Grid: Gym Churn, Kestirimci Bakım, Laptop Fiyat */}
+      {/* 5. Unified 2x3 Projects Grid */}
       <Projects />
 
-      {/* 6. Neon PostgreSQL Database Backed Videos Section & Öne Çıkanlar */}
-      <VideosSection allVideos={allVideos} topVideos={topVideos} />
-
-      {/* 7. Contact Component ('İletişim') */}
+      {/* 6. Contact Component ('İletişim') */}
       <Contact />
 
-      {/* 8. Footer Component */}
+      {/* 7. Footer Component */}
       <Footer />
 
       {/* Hidden Easter Egg: Glitch & Hacker Mode Overlay */}

@@ -70,9 +70,11 @@ async function runRegressionTests() {
   }
 
   const videosSecPath = path.join(process.cwd(), 'src', 'components', 'VideosSection.tsx');
-  const videosSecContent = fs.readFileSync(videosSecPath, 'utf8');
-  assert(videosSecContent.includes('Henüz yayımlanmış video yok.'), 'VideosSection bileşeninde dürüst ve şık boş durum (Henüz yayımlanmış video yok.) bulunmalıdır.');
-  assert(videosSecContent.includes('Öne Çıkanlar'), 'VideosSection bileşeninde "Öne Çıkanlar" başlık rozeti korunmalıdır.');
+  const homeClientPath = path.join(process.cwd(), 'src', 'components', 'PortfolioClientHome.tsx');
+  const homeClientContent = fs.readFileSync(homeClientPath, 'utf8');
+  assert(!fs.existsSync(videosSecPath), 'Boş kamuya açık VideosSection.tsx bileşeni kaldırılmış olmalıdır.');
+  assert(!portfolioDataContent.includes('/#videos'), 'Navigasyon menüsünde /#videos bağlantısı bulunmamalıdır.');
+  assert(!homeClientContent.includes('VideosSection'), 'Ana sayfa istemcisinde VideosSection referansı bulunmamalıdır.');
 
   // 3. GYM CHURN VERİ HESAPLAMALARI DOĞRULAMASI
   console.log('\n[3] Gym Churn İstatistiksel Veri Hesaplamaları Doğrulaması:');

@@ -829,9 +829,9 @@ export default function LivePulseCaseStudyPage() {
                     </tr>
                     <tr>
                       <td className="py-2.5 px-3 font-semibold text-white">Bağımlılık Güvenlik Taraması</td>
-                      <td className="py-2.5 px-3 font-mono text-[11px]">npm audit</td>
+                      <td className="py-2.5 px-3 font-mono text-[11px]">npm audit (CI)</td>
                       <td className="py-2.5 px-3">0 Yüksek/Kritik Zafiyet</td>
-                      <td className="py-2.5 px-3 text-emerald-300 font-mono text-[11px]">0 Vulnerabilities (511 pkg)</td>
+                      <td className="py-2.5 px-3 text-emerald-300 font-mono text-[11px]">Otomatik CI Denetimi Aktif</td>
                       <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">PASS</span></td>
                     </tr>
                     <tr>
@@ -849,10 +849,10 @@ export default function LivePulseCaseStudyPage() {
                       <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">PASS</span></td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-semibold text-white">Maliyet Kontrolü (0 TL)</td>
-                      <td className="py-2.5 px-3 font-mono text-[11px]">AWS Budgets + Cloudflare Free</td>
-                      <td className="py-2.5 px-3">0.00 TRY / 0.01 USD Alarm</td>
-                      <td className="py-2.5 px-3 text-emerald-300 font-mono text-[11px]">0.00 TRY Güncel Fatura</td>
+                      <td className="py-2.5 px-3 font-semibold text-white">Altyapı &amp; Maliyet Kontrolü</td>
+                      <td className="py-2.5 px-3 font-mono text-[11px]">Vercel Hobby + Neon Free Tier</td>
+                      <td className="py-2.5 px-3">Ücretsiz Katman &amp; İstemci İşleme</td>
+                      <td className="py-2.5 px-3 text-emerald-300 font-mono text-[11px]">0.00 TL (Sunucusuz Akış)</td>
                       <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">PASS</span></td>
                     </tr>
                   </tbody>

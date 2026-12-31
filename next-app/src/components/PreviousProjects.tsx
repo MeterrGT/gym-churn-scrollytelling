@@ -114,7 +114,7 @@ export const PreviousProjects: React.FC = () => {
                 <div>
                   <strong>Regresyon Denklemi & Donanım Esnekliği:</strong>
                   <p>
-                    Fiyat = 280 + 16×(RAM) + 85×(CPU Tier) + 155×(GPU Tier). R² = 0.88 ile donanım katsayılarının fiyat üzerindeki istatistiksel anlamlılığı kanıtlanmıştır.
+                    Fiyat = 280 + 16×(RAM − 4) + 85×(CPU − 1) + 155×(GPU − 1) (R² = 0,927). n = 10 sentetik örneklem üzerinde çoklu doğrusal regresyon mantığını gösteren eğitsel modelleme çalışmasıdır.
                   </p>
                 </div>
               </div>
@@ -137,7 +137,7 @@ export const PreviousProjects: React.FC = () => {
 
             <div className="project-card-bottom">
               <span className="bottom-status">
-                <i className="fa-solid fa-circle-check" style={{ color: '#10b981' }} /> Regresyon katsayıları hesaplandı, simülatör aktif.
+                <i className="fa-solid fa-circle-check" style={{ color: '#10b981' }} /> Regresyon katsayıları hesaplandı (n = 10 sentetik örneklem).
               </span>
               <a
                 href={`mailto:${personal.email}?subject=${encodeURIComponent(

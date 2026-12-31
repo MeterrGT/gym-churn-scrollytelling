@@ -35,6 +35,8 @@ export const Footer: React.FC = () => {
             <span className="hidden sm:inline">•</span>
             <Link href="/bluesky-hashtag-network" className="hover:text-[#c77dff] transition-colors">Bluesky SNA</Link>
             <span className="hidden sm:inline">•</span>
+            <Link href="/canli-sosyal-medya-nabzi" className="hover:text-emerald-400 transition-colors">Canlı Nabız</Link>
+            <span className="hidden sm:inline">•</span>
             <Link href="/iletisim" className="hover:text-white transition-colors">İletişim</Link>
           </div>
 

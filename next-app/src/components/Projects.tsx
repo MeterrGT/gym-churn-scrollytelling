@@ -4,17 +4,17 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { PORTFOLIO_DATA, ProjectTool } from '@/data/portfolio';
 import { FEATURES } from '@/config/features';
-import { MotorMinigame } from './MotorMinigame';
 import { PriceSimulator } from './PriceSimulator';
 import { SectionLabel } from './SectionLabel';
+import { RulPredictiveCard } from './projects/RulPredictiveCard';
+import { DepressionRiskCard } from './projects/DepressionRiskCard';
 
 export const Projects: React.FC = () => {
   const { project, previousProjects, blueskyProject, livePulseProject } = PORTFOLIO_DATA;
-  const motorProject = previousProjects[0];
   const laptopProject = previousProjects[1];
 
-  // Active simulation state: 'laptop' | 'motor' | null
-  const [activeSimulation, setActiveSimulation] = useState<'laptop' | 'motor' | null>(null);
+  // Active simulation state: 'laptop' | null
+  const [activeSimulation, setActiveSimulation] = useState<'laptop' | null>(null);
   const simContainerRef = useRef<HTMLDivElement>(null);
 
   // Smooth scroll into view when a simulator is opened
@@ -35,13 +35,18 @@ export const Projects: React.FC = () => {
             Projelerim ve Analitik Modeller
           </h2>
           <p className="section-sub text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed px-2 sm:px-0">
-            Büyük veri analitiği, sosyal ağ analizi (SNA), IoT kestirimci arıza tespiti ve çok değişkenli ekonometrik regresyon modellerim.
+            Kestirimci bakım (RUL), makine öğrenmesi sınıflandırma, sosyal ağ analizi (SNA), gerçek zamanlı veri akışı ve çok değişkenli ekonometrik regresyon modellerim.
           </p>
           <div className="heading-line w-20 h-1 bg-gradient-to-r from-transparent via-[#b829ea] to-transparent mx-auto mt-5 sm:mt-6" />
         </div>
 
-        {/* 2x2 Grid Layout for Balanced, Spacious Presentation */}
+        {/* Unified 2x3 Grid Layout (All 6 Portfolio & ML Projects) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Card 1: NASA C-MAPSS RUL Predictive Maintenance */}
+          <RulPredictiveCard />
+
+          {/* Card 2: Social Media & Depression Risk ML Analysis */}
+          <DepressionRiskCard />
           
           {/* ========================================================
               Card 1: Gym Members Churn Prediction
@@ -83,14 +88,33 @@ export const Projects: React.FC = () => {
                   {project.description}
                 </p>
 
-                {/* Key Insight Box */}
-                <div className="project-goal-box p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
-                  <div className="goal-icon text-sm text-[#b829ea] mt-0.5 shrink-0">
-                    <i className="fa-solid fa-bullseye" />
+                {/* 3 Clear Summary KPIs (Visual Parity with Featured ML Cards) */}
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <strong className="block text-sm font-mono font-extrabold text-white">
+                      4.000 Gözlem
+                    </strong>
+                    <span className="text-[10px] text-slate-400 leading-tight block mt-0.5">
+                      Kaggle veri seti
+                    </span>
                   </div>
-                  <div>
-                    <strong className="text-white text-xs block mb-0.5">{project.goal.title}</strong>
-                    <p className="text-[11px] text-slate-300 m-0 leading-relaxed">{project.goal.description}</p>
+
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-amber-500/25">
+                    <strong className="block text-sm font-mono font-extrabold text-amber-300">
+                      %26,5 Genel Terk
+                    </strong>
+                    <span className="text-[10px] text-slate-400 leading-tight block mt-0.5">
+                      1.061 / 4.000 üye
+                    </span>
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-rose-500/25">
+                    <strong className="block text-sm font-mono font-extrabold text-rose-400">
+                      %78,2 Zirve Risk
+                    </strong>
+                    <span className="text-[10px] text-slate-400 leading-tight block mt-0.5">
+                      18-25 yaş &amp; 1 Ay
+                    </span>
                   </div>
                 </div>
 
@@ -149,122 +173,7 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* ========================================================
-              Card 2: Kestirimci Bakım Sistemleri ile Endüstride Arıza Önleme
-             ======================================================== */}
-          <div className="project-showcase-card h-full flex flex-col justify-between bg-[#110e1c]/90 border border-[#b829ea]/30 hover:border-[#b829ea]/70 rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(184,41,234,0.15)] hover:shadow-[0_12px_45px_rgba(0,0,0,0.8),0_0_30px_rgba(184,41,234,0.3)] transition-all duration-300 relative group">
-            
-            {/* Card Top */}
-            <div className="project-card-top flex items-center justify-between gap-2 px-5 py-3.5 bg-[#140f26]/80 border-b border-white/10 shrink-0">
-              <div className="flex items-center gap-2">
-                <div className="project-badge text-[11px] py-0.5 px-2.5">
-                  <span className="badge-dot" />
-                  <span>{motorProject.badge}</span>
-                </div>
-                <span className="academic-note text-[11px] font-mono text-slate-400">
-                  <i className="fa-solid fa-microchip text-[#b829ea] mr-1" /> IoT & Anomali
-                </span>
-              </div>
-
-              {/* Status Badge: In Research (Yellow) */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.25)] shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                <span>Araştırma Aşamasında</span>
-              </div>
-            </div>
-
-            {/* Card Main Body */}
-            <div className="project-card-main p-5 sm:p-6 bg-[#0d0d0d]/90 flex-1 flex flex-col justify-between">
-              <div className="space-y-3.5">
-                <div>
-                  <h3 className="project-heading text-lg sm:text-xl font-extrabold text-white mb-1 group-hover:text-[#c77dff] transition-colors">
-                    {motorProject.title}
-                  </h3>
-                  <span className="project-subheading block text-xs font-mono text-[#b829ea] font-semibold">
-                    {motorProject.subtitle}
-                  </span>
-                </div>
-
-                <p className="project-text text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {motorProject.description}
-                </p>
-
-                {/* Key Insight Box */}
-                <div className="project-goal-box p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
-                  <div className="goal-icon text-sm text-[#b829ea] mt-0.5 shrink-0">
-                    <i className="fa-solid fa-temperature-arrow-up" />
-                  </div>
-                  <div>
-                    <strong className="text-white text-xs block mb-0.5">Erken Uyarı Mantığı:</strong>
-                    <p className="text-[11px] text-slate-300 m-0 leading-relaxed">
-                      Sensör sıcaklık ve titreşim sinyalleri izlenerek kritik tolerans eşiği (75°C+) aşıldığında sistem arızasını önceden kestirip koruyucu müdahale tetiklenir.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tools Tags */}
-                <div className="project-tools">
-                  <div className="tools-tags flex flex-wrap gap-1.5">
-                    {motorProject.tools.map((tool, idx) => (
-                      <span key={idx} className="tag-item inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono bg-white/[0.04] text-slate-300 border border-white/10">
-                        <i className={`${tool.icon} text-[#b829ea]`} /> {tool.name}
-                      </span>
-                    ))}
-                    {FEATURES.predictiveMaintenanceSimulator && (
-                      <span className="tag-item inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono bg-[#b829ea]/15 text-[#e0aaff] border border-[#b829ea]/30">
-                        <i className="fa-solid fa-sliders text-[#b829ea]" /> IoT Simülatörü
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Trigger Full-Width Simulator Area Button */}
-              {FEATURES.predictiveMaintenanceSimulator && (
-                <div className="mt-5 pt-3 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSimulation((prev) => (prev === 'motor' ? null : 'motor'))}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold transition-all duration-200 flex items-center justify-between group/btn cursor-pointer ${
-                      activeSimulation === 'motor'
-                        ? 'bg-[#b829ea]/25 text-white border border-[#b829ea] shadow-[0_0_15px_rgba(184,41,234,0.4)]'
-                        : 'bg-[#140f26]/80 hover:bg-[#b829ea]/20 text-[#e0aaff] hover:text-white border border-[#b829ea]/40 hover:border-[#b829ea] shadow-[0_2px_10px_rgba(0,0,0,0.3)] hover:shadow-[0_0_15px_rgba(184,41,234,0.3)]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-gamepad text-[#b829ea] group-hover/btn:scale-110 transition-transform" />
-                      <span>{activeSimulation === 'motor' ? 'Simülasyonu Kapat' : 'Simülasyonu Aç'}</span>
-                    </span>
-                    <i
-                      className={`fa-solid ${
-                        activeSimulation === 'motor' ? 'fa-chevron-up' : 'fa-chevron-down'
-                      } text-xs text-[#b829ea] transition-transform`}
-                    />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Card Bottom / Footer Actions */}
-            <div className="project-card-bottom flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 bg-[#140f26]/80 border-t border-white/10 shrink-0">
-              <span className="text-[11px] font-mono text-slate-400 flex items-center justify-center sm:justify-start gap-1.5 py-1 sm:py-0">
-                <i className="fa-solid fa-clock text-amber-400" />
-                <span>Analiz & Test Sürecinde</span>
-              </span>
-
-              {/* Inactive / Disabled Action Button: Veri Seti Bekleniyor */}
-              <button
-                type="button"
-                disabled
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold font-mono bg-white/[0.04] text-slate-400 border border-white/10 cursor-not-allowed opacity-60 w-full sm:w-auto"
-              >
-                <i className="fa-solid fa-hourglass-half text-amber-400" />
-                <span>Veri Seti Bekleniyor</span>
-              </button>
-            </div>
-          </div>
-
-          {/* ========================================================
-              Card 3: Laptop Fiyat Tahmini ve Ekonometrik Regresyon Analizi
+              Card 2: Laptop Fiyat Tahmini ve Ekonometrik Regresyon Analizi
              ======================================================== */}
           <div className="project-showcase-card h-full flex flex-col justify-between bg-[#110e1c]/90 border border-[#b829ea]/30 hover:border-[#b829ea]/70 rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(184,41,234,0.15)] hover:shadow-[0_12px_45px_rgba(0,0,0,0.8),0_0_30px_rgba(184,41,234,0.3)] transition-all duration-300 relative group">
             
@@ -309,9 +218,9 @@ export const Projects: React.FC = () => {
                     <i className="fa-solid fa-calculator" />
                   </div>
                   <div>
-                    <strong className="text-white text-xs block mb-0.5">Regresyon Modeli:</strong>
+                    <strong className="text-white text-xs block mb-0.5">Regresyon Modeli (n = 10 Sentetik):</strong>
                     <p className="text-[11px] text-slate-300 m-0 leading-relaxed">
-                      Fiyat = 280 + 16×(RAM) + 85×(CPU Tier) + 155×(GPU Tier). R² = 0.88 ile donanım katsayılarının anlamlılığı kanıtlanmıştır.
+                      Fiyat = 280 + 16×(RAM − 4) + 85×(CPU − 1) + 155×(GPU − 1) · R² = 0,927. n = 10 sentetik örneklem üzerinde çoklu doğrusal regresyon mantığını gösteren eğitsel modelleme çalışmasıdır.
                     </p>
                   </div>
                 </div>
@@ -363,7 +272,7 @@ export const Projects: React.FC = () => {
             <div className="project-card-bottom flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 bg-[#140f26]/80 border-t border-white/10 shrink-0">
               <span className="text-[11px] font-mono text-slate-400 flex items-center justify-center sm:justify-start gap-1.5 py-1 sm:py-0">
                 <i className="fa-solid fa-circle-check text-emerald-400" />
-                <span>R² = 0.88 Doğruluk</span>
+                <span>R² = 0,927 (Eğitsel OLS)</span>
               </span>
 
               {/* Action Button: Kaggle Veri Seti (rendered only when a verified external dataset URL exists) */}
@@ -433,26 +342,29 @@ export const Projects: React.FC = () => {
                       <i className="fa-solid fa-square-poll-vertical text-[#b829ea]" />
                       <span>Doğrulanmış Proje Metrikleri</span>
                     </span>
-                    <span className="text-[10px] text-slate-400 font-sans">Canlı Arşiv Analizi</span>
+                    <span className="text-[10px] text-slate-400 font-sans">Tarihsel Arşiv Analizi</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-black/40 border border-white/5">
                       <i className="fa-regular fa-clock text-[#b829ea] text-xs shrink-0" />
-                      <span className="text-[11px] font-mono text-slate-300 leading-tight">48-hour archive</span>
+                      <span className="text-[11px] font-mono text-slate-300 leading-tight">48 Saatlik Arşiv</span>
                     </div>
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-black/40 border border-white/5">
                       <i className="fa-regular fa-message text-[#b829ea] text-xs shrink-0" />
-                      <span className="text-[11px] font-mono text-slate-300 leading-tight">7,658 posts</span>
+                      <span className="text-[11px] font-mono text-slate-300 leading-tight">7.658 Gönderi</span>
                     </div>
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-black/40 border border-white/5">
                       <i className="fa-solid fa-circle-nodes text-[#b829ea] text-xs shrink-0" />
-                      <span className="text-[11px] font-mono text-slate-300 leading-tight">7,092 nodes</span>
+                      <span className="text-[11px] font-mono text-slate-300 leading-tight">7.092 Düğüm</span>
                     </div>
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-black/40 border border-white/5">
                       <i className="fa-solid fa-share-nodes text-[#b829ea] text-xs shrink-0" />
-                      <span className="text-[11px] font-mono text-slate-300 leading-tight">37,206 edges</span>
+                      <span className="text-[11px] font-mono text-slate-300 leading-tight">37.206 Kenar</span>
                     </div>
                   </div>
+                  <p className="text-[10px] font-mono text-slate-400 m-0 pt-1 border-t border-white/5">
+                    378 düğüm / 5.825 kenar interaktif görünüm
+                  </p>
                 </div>
 
                 {/* Tools Tags */}
@@ -512,7 +424,7 @@ export const Projects: React.FC = () => {
 
             {/* Card Bottom / Footer Actions */}
             <div className="project-card-bottom flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 bg-[#140f26]/80 border-t border-white/10 shrink-0">
-              {/* Secondary Action: Live Network */}
+              {/* Secondary Action: Interactive Network Map */}
               <a
                 href={blueskyProject.deliverables.interactive}
                 target="_blank"
@@ -520,7 +432,7 @@ export const Projects: React.FC = () => {
                 className="btn btn-sm btn-outline-purple text-xs px-3 py-2 sm:py-1.5 rounded-lg border border-[#b829ea]/40 text-[#e0aaff] hover:bg-[#b829ea]/15 inline-flex items-center justify-center gap-1.5 transition-colors w-full sm:w-auto"
               >
                 <i className="fa-solid fa-share-nodes text-xs" />
-                <span>Live Network</span>
+                <span>İnteraktif Ağ Haritası</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
               </a>
 
@@ -530,16 +442,16 @@ export const Projects: React.FC = () => {
                 className="btn btn-sm btn-primary text-xs font-bold text-white bg-[#b829ea] hover:bg-[#9d17cb] px-3.5 py-2 sm:py-1.5 rounded-lg border border-[#e0aaff]/40 shadow-[0_0_15px_rgba(184,41,234,0.4)] hover:shadow-[0_0_20px_rgba(184,41,234,0.6)] inline-flex items-center justify-center gap-1.5 transition-all w-full sm:w-auto"
               >
                 <i className="fa-solid fa-diagram-project" />
-                <span>Case Study</span>
+                <span>Vaka Analizi</span>
                 <i className="fa-solid fa-arrow-right text-[10px]" />
               </Link>
             </div>
           </div>
 
           {/* ========================================================
-              Card 5: Canlı Sosyal Medya Nabzı (Live Data Product)
+              Card 4: Canlı Sosyal Medya Nabzı (Live Data Product)
              ======================================================== */}
-          <div className="project-showcase-card h-full flex flex-col justify-between bg-[#110e1c]/90 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_12px_45px_rgba(0,0,0,0.8),0_0_30px_rgba(16,185,129,0.3)] transition-all duration-300 relative group md:col-span-2 lg:col-span-1">
+          <div className="project-showcase-card h-full flex flex-col justify-between bg-[#110e1c]/90 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_12px_45px_rgba(0,0,0,0.8),0_0_30px_rgba(16,185,129,0.3)] transition-all duration-300 relative group">
 
             {/* Card Top */}
             <div className="project-card-top flex items-center justify-between gap-2 px-5 py-3.5 bg-[#140f26]/80 border-b border-white/10 shrink-0">
@@ -610,24 +522,24 @@ export const Projects: React.FC = () => {
             </div>
 
             {/* Card Bottom / Footer Actions */}
-            <div className="project-card-bottom flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 bg-[#140f26]/80 border-t border-white/10 shrink-0">
+            <div className="project-card-bottom flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-[#140f26]/80 border-t border-white/10 shrink-0">
               <a
                 href={livePulseProject.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Canlı Sosyal Medya Nabzı GitHub Kaynak Kodu"
-                className="btn btn-sm btn-outline-purple text-xs px-3 py-2 sm:py-1.5 rounded-lg border border-white/20 text-slate-300 hover:text-white hover:bg-white/[0.08] inline-flex items-center justify-center gap-1.5 transition-colors w-full sm:w-auto"
+                className="btn btn-sm btn-outline-purple text-xs px-3 py-2 sm:py-1.5 rounded-lg border border-white/20 text-slate-300 hover:text-white hover:bg-white/[0.08] inline-flex items-center justify-center gap-1.5 transition-colors flex-1 sm:flex-initial whitespace-nowrap"
               >
                 <i className="fa-brands fa-github text-xs" />
                 <span>GitHub Kaynak Kodu</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
               </a>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                 {/* Case Study */}
                 <Link
                   href={livePulseProject.caseStudyRoute}
-                  className="btn btn-sm text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-500/40 shadow-sm inline-flex items-center justify-center gap-1.5 transition-all w-full sm:w-auto"
+                  className="btn btn-sm text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-500/40 shadow-sm inline-flex items-center justify-center gap-1.5 transition-all flex-1 sm:flex-initial whitespace-nowrap"
                 >
                   <i className="fa-solid fa-book-open text-xs text-emerald-400" />
                   <span>Vaka Analizi</span>
@@ -636,7 +548,7 @@ export const Projects: React.FC = () => {
                 {/* Primary Action: Live Product */}
                 <Link
                   href={livePulseProject.route}
-                  className="btn btn-sm text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 sm:py-1.5 rounded-lg border border-emerald-400/40 shadow-[0_0_15px_rgba(16,185,129,0.4)] hover:shadow-[0_0_20px_rgba(16,185,129,0.6)] inline-flex items-center justify-center gap-1.5 transition-all w-full sm:w-auto"
+                  className="btn btn-sm text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 sm:py-1.5 rounded-lg border border-emerald-400/40 shadow-[0_0_15px_rgba(16,185,129,0.4)] hover:shadow-[0_0_20px_rgba(16,185,129,0.6)] inline-flex items-center justify-center gap-1.5 transition-all flex-1 sm:flex-initial whitespace-nowrap"
                 >
                   <i className="fa-solid fa-bolt" />
                   <span>Canlı Ürünü Aç</span>
@@ -651,8 +563,7 @@ export const Projects: React.FC = () => {
         {/* ========================================================
             Full-Width Dashboard Expansion Area BELOW the Grid
            ======================================================== */}
-        {((activeSimulation === 'motor' && FEATURES.predictiveMaintenanceSimulator) ||
-          (activeSimulation === 'laptop' && FEATURES.laptopPriceSimulator)) && (
+        {activeSimulation === 'laptop' && FEATURES.laptopPriceSimulator && (
           <div
             ref={simContainerRef}
             className="mt-8 w-full bg-[#100c1e]/95 border border-[#b829ea] shadow-[0_0_35px_rgba(184,41,234,0.35),0_15px_45px_rgba(0,0,0,0.85)] rounded-2xl overflow-hidden transition-all duration-300 animate-fadeIn"
@@ -661,22 +572,14 @@ export const Projects: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-6 bg-[#140f26]/95 border-b border-white/10 gap-4">
               <div className="flex items-start sm:items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#b829ea]/15 border border-[#b829ea]/40 flex items-center justify-center text-[#c77dff] shadow-[0_0_12px_rgba(184,41,234,0.35)] shrink-0">
-                  <i
-                    className={`fa-solid ${
-                      activeSimulation === 'motor' ? 'fa-microchip' : 'fa-laptop-code'
-                    } text-lg`}
-                  />
+                  <i className="fa-solid fa-laptop-code text-lg" />
                 </div>
                 <div>
                   <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#b829ea] uppercase block">
-                    {activeSimulation === 'motor'
-                      ? 'IoT & Anomali Tespiti İnteraktif Paneli'
-                      : 'Ekonometrik Regresyon İnteraktif Paneli'}
+                    Ekonometrik Regresyon İnteraktif Paneli
                   </span>
                   <h3 className="text-sm sm:text-base md:text-lg font-extrabold text-white leading-tight">
-                    {activeSimulation === 'motor'
-                      ? 'Kestirimci Bakım: Motor Sıcaklığı & Arıza Riski Simülatörü'
-                      : 'Laptop Fiyat Tahmini: Donanım & Değerleme Regresyon Simülatörü'}
+                    Laptop Fiyat Tahmini: Donanım & Değerleme Regresyon Simülatörü
                   </h3>
                 </div>
               </div>
@@ -693,8 +596,7 @@ export const Projects: React.FC = () => {
             </div>
 
             {/* Expanded Area Simulator Body (Full horizontal layout) */}
-            <div className="p-4 sm:p-6 md:p-8 bg-[#0d0d0d] [&_.price-simulator-widget]:mt-0 [&_.motor-minigame-widget]:mt-0 overflow-x-hidden">
-              {FEATURES.predictiveMaintenanceSimulator && activeSimulation === 'motor' && <MotorMinigame />}
+            <div className="p-4 sm:p-6 md:p-8 bg-[#0d0d0d] [&_.price-simulator-widget]:mt-0 overflow-x-hidden">
               {FEATURES.laptopPriceSimulator && activeSimulation === 'laptop' && <PriceSimulator />}
             </div>
           </div>

@@ -67,7 +67,7 @@ export default function BlueskyNetworkPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <span className="hidden md:inline-flex font-mono text-xs px-3 py-1 rounded-full bg-[#b829ea]/15 text-[#e0aaff] border border-[#b829ea]/35">
-              NetworkX • Louvain • D3.js
+              NetworkX • Louvain • HTML5 Canvas
             </span>
             <a
               href={blueskyProject.deliverables.repository}
@@ -306,7 +306,7 @@ export default function BlueskyNetworkPage() {
                 <h3 className="text-base font-bold text-white">Merkeziyet & Force-Directed Görselleştirme</h3>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Derece (Degree), Arasındalık (Betweenness) ve Özvektör merkeziyetleri Python NetworkX ile hesaplandı. Gephi ve D3.js tabanlı interaktif kuvvet yönlendirmeli (force-directed) düzen ile web ortamına aktarıldı.
+                Derece (Degree), Arasındalık (Betweenness) ve PageRank merkeziyetleri Python NetworkX ile hesaplandı. Gephi çıktıları ve HTML5 Canvas 2D tabanlı interaktif ağ haritası ile web ortamına aktarıldı.
               </p>
             </div>
           </div>
@@ -390,7 +390,7 @@ export default function BlueskyNetworkPage() {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-[#c77dff] bg-[#b829ea]/15 border border-[#b829ea]/30">
                   <i className="fa-solid fa-circle-nodes text-[10px]" />
-                  <span>D3.js & Gephi Etkileşimli Çizge</span>
+                  <span>HTML5 Canvas 2D İnteraktif Çizge</span>
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -689,7 +689,7 @@ export default function BlueskyNetworkPage() {
                 Bağımsız İnteraktif Ağ Grafiği (Web)
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed mb-3">
-                Tarayıcıda tam ekran performansıyla çalışan, D3.js ve Gephi dışa aktarımıyla üretilmiş interaktif kuvvet yönlendirmeli ağ haritası.
+                Tarayıcıda tam ekran performansıyla çalışan, HTML5 Canvas 2D tabanlı interaktif ağ haritası (378 düğüm, 5.825 kenar).
               </p>
               <span className="text-xs font-mono text-emerald-400 font-semibold inline-flex items-center gap-1.5">
                 <span>Tam Ekranda İnteraktif Çizgeyi Aç</span>
